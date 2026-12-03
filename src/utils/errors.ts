@@ -33,6 +33,7 @@ export class BadRequestError extends AppError {
     }
 }
 
+
 export class ValidationError extends AppError {
     public readonly details: any;
 

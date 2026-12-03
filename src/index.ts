@@ -12,8 +12,11 @@ import {
 import { requestLoggingMiddleware } from './middleware/requestLogger';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { userRoutes } from './routes/userRoutes';
+import { taskRoutes } from './routes/taskRoutes';
 import { healthRoutes } from './routes/healthRoutes';
 import { authRoutes } from './routes/authRoutes'; 
+import { aiRoutes } from './routes/ai.routes'; 
+import compression from 'compression';
 
 const app = express();
 
@@ -24,10 +27,13 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use('/api/', apiLimiter);
 app.use(requestLoggingMiddleware);
+app.use(compression());  // Compress all responses
 
 app.use('/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/ai', aiRoutes)
 
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -8,25 +8,28 @@ const envSchema = Joi.object({
         .valid('development', 'production', 'test')
         .default('development'),
     PORT: Joi.number().default(3000),
+
     DB_HOST: Joi.string().required(),
     DB_PORT: Joi.number().default(3306),
     DB_USERNAME: Joi.string().required(),
     DB_PASSWORD: Joi.string().required(),
     DB_DATABASE: Joi.string().required(),
-    FRONTEND_URL: Joi.string().uri().default('http://localhost:4200'),
+    DB_SSL: Joi.boolean().default(false), 
 
     // Add JWT configuration
    JWT_SECRET: Joi.string().min(32).required(),
    JWT_EXPIRES_IN: Joi.string().default('24h'),
 
-   // Email configuration
+    
+   // Frontend URL - production domain
+   FRONTEND_URL: Joi.string().uri().required(),
+
+   // Email configuration production SMTP service
    SMTP_HOST: Joi.string().required(),
    SMTP_PORT: Joi.number().default(587),
    SMTP_USER: Joi.string().required(),
    SMTP_PASS: Joi.string().required(),
    EMAIL_FROM: Joi.string().email().required(),
-
-
 }).unknown();
 
 const { value: env, error } = envSchema.prefs({ 
@@ -49,6 +52,7 @@ export const config = {
         username: env.DB_USERNAME,
         password: env.DB_PASSWORD,
         database: env.DB_DATABASE,
+        ssl: env.DB_SSL,
     },
     frontendUrl: env.FRONTEND_URL,
 
@@ -66,5 +70,9 @@ export const config = {
        from: env.EMAIL_FROM,
    },
 
+     gemini: {
+       apiKey: (env.GEMINI_API_KEY || '').trim(),
+       model: (env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim() || 'gemini-3.5-flash-lite',
+   },
 
 };

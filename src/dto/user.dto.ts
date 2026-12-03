@@ -54,3 +54,17 @@ export const paginationQuerySchema = Joi.object({
     sort: Joi.string().valid('createdAt', 'updatedAt', 'name', 'email').default('createdAt'),
     order: Joi.string().valid('ASC', 'DESC').default('DESC'),
 });
+
+export const updateUserRoleSchema = Joi.object({
+  role: Joi.string().valid('USER', 'ADMIN').required().messages({
+    'any.only': 'Role must be either USER or ADMIN',
+    'any.required': 'Role is required',
+  }),
+});
+
+export const updateUserStatusSchema = Joi.object({
+  isActive: Joi.boolean().required().messages({
+    'boolean.base': 'isActive must be a boolean',
+    'any.required': 'isActive is required',
+  }),
+});
