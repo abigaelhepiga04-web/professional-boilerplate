@@ -328,3 +328,57 @@ Ethereal is free, requires no account setup, and captures messages in a sandbox 
 
 10. How would you handle a situation where a user's email provider marks your emails as spam?
 First, I would verify DNS authentication records for the sending domain—specifically SPF, DKIM, and DMARC—and ensure the EMAIL_FROM address matches a domain you control rather than a generic/unauthenticated sender. Next, I would audit the email content and sending practices: keep HTML clean and consistent with plain-text fallbacks, avoid spammy phrasing or excessive links, include clear branding/unsubscribe or support info where appropriate, and throttle/rate-limit verification and reset emails so users aren't flooded. Finally, I would monitor bounce/spam reports via the email provider's dashboard or webhooks and give users a clear "check your spam/junk folder" note alongside the resend-verification option.
+
+
+# Professional Boilerplate API
+
+## Live Demo
+- API: https://it312-ipt-app.onrender.com
+- Health Check: https://it312-ipt-app.onrender.com/health
+
+## Features
+- JWT Authentication
+- Email Verification
+- Password Reset
+- User CRUD Operations
+- Rate Limiting
+- Request Validation
+- Structured Logging
+
+## Tech Stack
+- Node.js + TypeScript
+- Express.js
+- MySQL + TypeORM
+- JWT for authentication
+- Nodemailer for emails
+- Winston for logging
+
+## API Endpoints
+
+### Authentication
+- POST /api/auth/register - Register new user
+- POST /api/auth/login - Login
+- GET /api/auth/verify-email - Verify email
+- POST /api/auth/forgot-password - Request password reset
+- POST /api/auth/reset-password - Reset password
+
+### Users (Protected)
+- GET /api/users - Get all users
+- GET /api/users/:id - Get user by ID
+- PUT /api/users/:id - Update user
+- DELETE /api/users/:id - Delete user
+
+## Setup Instructions
+1. Clone repository
+2. Install dependencies: `npm install`
+3. Create `.env` file (see `.env.example`)
+4. Run migrations: `npm run migration:run`
+5. Start development server: `npm run dev`
+
+## Environment Variables
+See `.env.example` for required variables
+
+## Deployment
+- Backend deployed on Render
+- Database hosted on Instructor's Managed Shared Database
+- Email service: Brevo
